@@ -1,5 +1,8 @@
 # Changelog for ResearchTree
 
+1.7.1 - Fixed 1.6 assembly issue
+
+
 1.7.0 - Mod updated for 1.7 and passed autotests
 
 
