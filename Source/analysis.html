@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Research Tree (Continued) analysis</title>
+</head>
+<body>
+<h1>Research Tree (Continued) analysis</h1>
+<h2 id="recommendations">Recommendations</h2>
+<h3 id="source-trello-card-trello-card">1. <strong>Source: Trello card <a href="https://trello.com/c/xXib8iNJ">Trello Card</a></strong></h3>
+<p><strong>Priority:</strong> High<br />
+<strong>Title:</strong> Compact Research Bench and Compact Multi-Analyser not recognized by Research Tree UI<br />
+<strong>Implementation Idea:</strong><br />
+Check if the <code>HasFacility</code> method in <code>Building_ResearchBench_Extensions.cs</code> is correctly identifying the Compact Research Bench and Compact Multi-Analyser. Ensure that these buildings are included in the list of recognized facilities.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Explanation:</strong><br />
+The issue suggests that the Research Tree UI does not recognize the Compact Research Bench and Compact Multi-Analyser from VGE. This could be due to the <code>HasFacility</code> method not properly identifying these buildings. By reviewing and updating this method, we can ensure that these buildings are recognized, allowing research that requires the Hi-Tech Bench to be started through the mod UI.</p>
+<h3 id="source-semantic-summary-no-trello-card">2. <strong>Source: Semantic summary (no Trello card)</strong></h3>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Optimize FastGUI Drawing Methods<br />
+<strong>Implementation Idea:</strong><br />
+Review the <code>DrawTextureFast</code> and <code>DrawTextureFastWithCoords</code> methods in <code>FastGUI.cs</code> to ensure they are optimized for performance. Consider using caching or reducing redundant calculations.<br />
+<strong>Confidence:</strong> High<br />
+<strong>Explanation:</strong><br />
+The <code>FastGUI</code> class handles texture drawing operations, which can be performance-critical. Optimizing these methods can improve the overall performance of the Research Tree UI. By analyzing the code and identifying potential bottlenecks, we can make targeted improvements.</p>
+<h3 id="source-semantic-summary-no-trello-card-1">3. <strong>Source: Semantic summary (no Trello card)</strong></h3>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Ensure Edge Drawing Consistency<br />
+<strong>Implementation Idea:</strong><br />
+Review the <code>Draw</code> method in <code>Edge.cs</code> to ensure that edges are consistently drawn across different scenarios. Verify that edge properties like <code>DrawOrder</code> and <code>Span</code> are correctly set.<br />
+<strong>Confidence:</strong> High<br />
+<strong>Explanation:</strong><br />
+Edge drawing consistency is crucial for maintaining a clear and organized research tree. By reviewing the <code>Draw</code> method, we can ensure that edges are drawn correctly, improving the visual representation of the research tree.</p>
+<h2 id="deferred-work">Deferred Work</h2>
+<h3 id="source-trello-card-trello-card-1">1. <strong>Source: Trello card <a href="https://trello.com/c/0SmzW0p1">Trello Card</a></strong></h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Research Tree (Continued) Crashes on Linux with Vanilla Factions Expanded and Vanilla Gravship Expanded<br />
+<strong>Implementation Idea:</strong><br />
+Investigate the crash logs and player logs to identify the root cause of the crash. Consider adding additional debugging information to help pinpoint the issue.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Explanation:</strong><br />
+The crash issue involves multiple mods and is specific to the Linux version of RimWorld. Given the complexity and the need for detailed logs, this issue requires more time and investigation to resolve. It is recommended to focus on more immediate and high-priority issues first.</p>
+
+</body>
+</html>

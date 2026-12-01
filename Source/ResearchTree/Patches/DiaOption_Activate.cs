@@ -5,9 +5,9 @@ using Verse;
 namespace FluffyResearchTree;
 
 [HarmonyPatch(typeof(DiaOption), "Activate")]
-public class DiaOption_Activate
+public static class DiaOption_Activate
 {
-    private static void Prefix(string ___text)
+    public static void Prefix(string ___text)
     {
         if (!"VoidMonolithViewResearch".Translate().ToString().Equals(___text))
         {

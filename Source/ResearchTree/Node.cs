@@ -213,7 +213,7 @@ public class Node
     public virtual float Yf
     {
         get => _pos.y;
-        set
+        init
         {
             if (Math.Abs(_pos.y - value) < Constants.Epsilon)
             {

@@ -127,9 +127,9 @@ public static class Assets
             SemiRandomResearchLoaded = true;
             SettingsInstance = AccessTools.Field("CM_Semi_Random_Research.SemiRandomResearchMod:settings")
                 .GetValue(null);
-            SemiResearchEnabled = (bool)AccessTools
+            SemiResearchEnabled = (bool)(AccessTools
                 .Field("CM_Semi_Random_Research.SemiRandomResearchModSettings:featureEnabled")
-                .GetValue(SettingsInstance);
+                .GetValue(SettingsInstance) ?? false);
         }
 
         if (ModLister.GetActiveModWithIdentifier("arodoid.semirandomprogression", true) != null)
@@ -142,9 +142,9 @@ public static class Assets
             SemiRandomResearchLoaded = true;
             SettingsInstance = AccessTools.Field("CM_Semi_Random_Research.SemiRandomResearchMod:settings")
                 .GetValue(null);
-            SemiResearchEnabled = (bool)AccessTools
+            SemiResearchEnabled = (bool)(AccessTools
                 .Field("CM_Semi_Random_Research.SemiRandomResearchModSettings:featureEnabled")
-                .GetValue(SettingsInstance);
+                .GetValue(SettingsInstance) ?? false);
         }
 
         Button = ContentFinder<Texture2D>.Get("Buttons/button");
@@ -190,7 +190,10 @@ public static class Assets
                                     !def.IsAnomalyResearch()).ToList()
                             ]);
 
-                        RimedievalMaxTechLevel = RimedievalAllowedResearchDefs.Max(e => e.techLevel);
+                        if (RimedievalAllowedResearchDefs != null)
+                        {
+                            RimedievalMaxTechLevel = RimedievalAllowedResearchDefs.Max(e => e.techLevel);
+                        }
                     }
                     catch (TargetInvocationException e)
                     {
@@ -455,7 +458,7 @@ public static class Assets
             return false;
         }
 
-        return !(bool)WorldTechLevelProjectVisibleMethod.Invoke(null, [researchProject]);
+        return !(bool)(WorldTechLevelProjectVisibleMethod.Invoke(null, [researchProject]) ?? false);
     }
 
     public static bool IsHiddenByTechLevelRestrictions(ResearchProjectDef researchProject)
@@ -465,7 +468,7 @@ public static class Assets
             return false;
         }
 
-        if (UsingWorldTechLevel && !(bool)WorldTechLevelProjectVisibleMethod.Invoke(null, [researchProject]))
+        if (UsingWorldTechLevel && !(bool)(WorldTechLevelProjectVisibleMethod.Invoke(null, [researchProject]) ?? false))
         {
             return true;
         }
@@ -480,7 +483,7 @@ public static class Assets
             return false;
         }
 
-        if (UsingWorldTechLevel && !(bool)WorldTechLevelSectionVisibleMethod.Invoke(null, [techLevel]))
+        if (UsingWorldTechLevel && !(bool)(WorldTechLevelSectionVisibleMethod.Invoke(null, [techLevel]) ?? false))
         {
             return true;
         }

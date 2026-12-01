@@ -6,9 +6,9 @@ using Verse;
 namespace FluffyResearchTree;
 
 [HarmonyPatch(typeof(MainButtonWorker), nameof(MainButtonWorker.DoButton))]
-public class MainButtonWorker_DoButton
+public static class MainButtonWorker_DoButton
 {
-    private static void Postfix(Rect rect, MainButtonDef ___def)
+    public static void Postfix(Rect rect, MainButtonDef ___def)
     {
         if (___def != MainButtonDefOf.Research || Assets.SemiRandomResearchLoaded && Assets.SemiResearchEnabled)
         {

@@ -163,9 +163,9 @@ public class MainTabWindow_ResearchTree : MainTabWindow
         if (Assets.SemiRandomResearchLoaded)
         {
             var preValue = Assets.SemiResearchEnabled;
-            Assets.SemiResearchEnabled = (bool)AccessTools
+            Assets.SemiResearchEnabled = (bool)(AccessTools
                 .Field("CM_Semi_Random_Research.SemiRandomResearchModSettings:featureEnabled")
-                .GetValue(Assets.SettingsInstance);
+                .GetValue(Assets.SettingsInstance) ?? false);
             if (preValue != Assets.SemiResearchEnabled)
             {
                 Tree.ResetNodeAvailabilityCache();
@@ -203,7 +203,7 @@ public class MainTabWindow_ResearchTree : MainTabWindow
         windowRect.height = UI.screenHeight - MainButtonDef.ButtonHeight;
     }
 
-    public override void DoWindowContents(Rect canvas)
+    public override void DoWindowContents(Rect inRect)
     {
         if (!Tree.Initialized)
         {
@@ -211,7 +211,7 @@ public class MainTabWindow_ResearchTree : MainTabWindow
             return;
         }
 
-        drawTopBar(new Rect(canvas.xMin, canvas.yMin, canvas.width, Constants.TopBarHeight));
+        drawTopBar(new Rect(inRect.xMin, inRect.yMin, inRect.width, Constants.TopBarHeight));
         applyZoomLevel();
         _scrollPosition = GUI.BeginScrollView(ViewRect, _scrollPosition, TreeRect);
         Tree.Draw(VisibleRect);

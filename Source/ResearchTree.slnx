@@ -5,17 +5,24 @@
   <Configurations>
     <BuildType Name="Release" />
   </Configurations>
+  <Project Path="ColourPicker/0ColourPicker.csproj" />
   <Project Path="ResearchTree/FluffyResearchTree.csproj" />
-  <Folder Name="/XML/1.6/Defs/MainTabDefs/">
-    <File Path="../1.6/Defs/MainTabDefs/MainTabWindow.xml" />
-  </Folder>
+  <Folder Name="/XML/Languages/" />
+  <Folder Name="/XML/Languages/English/" />
   <Folder Name="/XML/Languages/English/Keyed/">
     <File Path="../Languages/English/Keyed/KeyedTranslations.xml" />
   </Folder>
   <Folder Name="/XML/About/">
     <File Path="../About/about.xml" />
   </Folder>
-  <Folder Name="/XML/1.6/Patches/">
-    <File Path="../1.6/Patches/ResearchButton.xml" />
+  <Folder Name="/Solution Items/" />
+  <Folder Name="/XML/" />
+  <Folder Name="/XML/1.7/" />
+  <Folder Name="/XML/1.7/Defs/" />
+  <Folder Name="/XML/1.7/Defs/MainTabDefs/">
+    <File Path="../1.7/Defs/MainTabDefs/MainTabWindow.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/ResearchButton.xml" />
   </Folder>
 </Solution>

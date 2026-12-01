@@ -212,7 +212,7 @@ public class ResearchNode : Node
         if (Assets.UsingVanillaVehiclesExpanded)
         {
             var valueArray = new object[] { Research, null };
-            var boolResult = (bool)Assets.IsDisabledMethod.Invoke(null, valueArray);
+            var boolResult = (bool)(Assets.IsDisabledMethod.Invoke(null, valueArray) ?? false);
 
             if (boolResult)
             {
@@ -296,7 +296,7 @@ public class ResearchNode : Node
         object[] parameters = [Research, null];
         if (Assets.UsingVanillaVehiclesExpanded)
         {
-            var boolResult = (bool)Assets.IsDisabledMethod.Invoke(null, parameters);
+            var boolResult = (bool)(Assets.IsDisabledMethod.Invoke(null, parameters) ?? false);
             if (boolResult)
             {
                 availableCache = false;
